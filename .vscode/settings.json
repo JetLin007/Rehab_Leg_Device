@@ -1,0 +1,27 @@
+{
+    /* 工具链路径 */
+    "arm-gcc.executablePath": "C:/Program Files (x86)/GNU Tools ARM Embedded/5.4 2016q3/bin/arm-none-eabi-gcc.exe",
+    "cmake.cmakePath": "D:/Program Files/CMake/bin/cmake.exe",
+
+    /* CMake 预设 */
+    "cmake.useCMakePresets": "always",
+    "cmake.autoSelectPreset": "debug",
+
+    /* C/C++ 智能提示 */
+    "C_Cpp.default.cStandard": "c99",
+    "C_Cpp.default.cppStandard": "c11",
+
+    /* 代码格式化 */
+    "[c]": {
+        "editor.formatOnSave": true
+    },
+    "[cpp]": {
+        "editor.formatOnSave": true
+    },
+
+    /* 终端 */
+    "terminal.integrated.defaultProfile.windows": "Command Prompt",
+
+    /* 文件编码 */
+    "files.encoding": "utf8"
+}

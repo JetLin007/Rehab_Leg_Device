@@ -1,0 +1,45 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "debug",
+            "displayName": "Debug 调试版本",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build_debug",
+            "installDir": "${sourceDir}/install_debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "release",
+            "displayName": "Release 发布版本",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build_release",
+            "installDir": "${sourceDir}/install_release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "build-debug",
+            "displayName": "编译 Debug 固件",
+            "configurePreset": "debug",
+            "targets": ["Rehab_Leg_Device.elf"]
+        },
+        {
+            "name": "build-release",
+            "displayName": "编译 Release 固件",
+            "configurePreset": "release",
+            "targets": ["Rehab_Leg_Device.elf"]
+        },
+        {
+            "name": "flash-debug",
+            "displayName": "编译 Debug + 烧录",
+            "configurePreset": "debug",
+            "targets": ["flash"]
+        }
+    ]
+}

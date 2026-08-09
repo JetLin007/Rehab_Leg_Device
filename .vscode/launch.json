@@ -1,0 +1,47 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "F5 编译 + 下载 + 在线调试 (ST-LINK)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build_debug/Rehab_Leg_Device.elf",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/Program Files (x86)/GNU Tools ARM Embedded/5.4 2016q3/bin/arm-none-eabi-gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "GDB 美化打印",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "miDebuggerServerAddress": "localhost:3333",
+            "debugServerPath": "E:/openocd-20260302/OpenOCD-20260302-0.12.0/bin/openocd.exe",
+            "debugServerArgs": "-f ${workspaceFolder}/scripts/stlink.cfg",
+            "serverLaunchTimeout": 20000,
+            "preLaunchTask": "cmake build debug",
+            "svdFile": "${workspaceFolder}/cube_mx/STM32F407.svd"
+        },
+        {
+            "name": "仅下载固件 (不调试)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build_debug/Rehab_Leg_Device.elf",
+            "miDebuggerPath": "C:/Program Files (x86)/GNU Tools ARM Embedded/5.4 2016q3/bin/arm-none-eabi-gdb.exe",
+            "miDebuggerServerAddress": "localhost:3333",
+            "debugServerPath": "E:/openocd-20260302/OpenOCD-20260302-0.12.0/bin/openocd.exe",
+            "debugServerArgs": "-f ${workspaceFolder}/scripts/stlink.cfg",
+            "preLaunchTask": "cmake build debug",
+            "setupCommands": [
+                {"text": "load", "description": "加载固件"},
+                {"text": "monitor reset run", "description": "复位运行"},
+                {"text": "disconnect", "description": "断开连接"},
+                {"text": "quit", "description": "退出 GDB"}
+            ],
+            "stopAtEntry": false
+        }
+    ]
+}
